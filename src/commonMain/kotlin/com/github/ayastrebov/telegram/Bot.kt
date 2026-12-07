@@ -24,8 +24,8 @@ public interface Bot {
     /** Receive incoming updates using long polling. */
     public suspend fun getUpdates(params: GetUpdatesRequest = GetUpdatesRequest()): Response<List<Update>>
 
-    /** Returns basic information about the bot. */
-    public suspend fun getMe(): Response<User>
+    /** Returns full information about the bot. */
+    public suspend fun getMe(): Response<BotFullInfo>
 
     // --- Messages ---
 
@@ -347,6 +347,47 @@ public interface Bot {
     /** Reply to a shipping query for invoices with flexible price. */
     public suspend fun answerShippingQuery(params: AnswerShippingQueryRequest): Response<Boolean>
 
+    // --- Widgets ---
+
+    /** Send a message with an HTML widget. */
+    public suspend fun sendWidget(params: SendWidgetRequest): Response<Message>
+
+    /** Send again a shared widget created by the bot. */
+    public suspend fun sendSharedWidget(params: SendSharedWidgetRequest): Response<Message>
+
+    /** Answer a query from a widget (must be answered within 15 seconds). */
+    public suspend fun answerWidgetQuery(params: AnswerWidgetQueryRequest): Response<Boolean>
+
+    /** Edit data of a widget in a message sent by the bot or via the bot. */
+    public suspend fun editMessageWidgetData(params: EditMessageWidgetDataRequest): Response<Boolean>
+
+    /** Edit public data of a shared widget created by the bot. */
+    public suspend fun editSharedWidgetData(params: EditSharedWidgetDataRequest): Response<Boolean>
+
+    // --- Gifts ---
+
+    /** Get information about a unique gift by its name. */
+    public suspend fun getUniqueGift(params: GetUniqueGiftRequest): Response<UniqueGift>
+
+    /** Delete a regular gift owned by a managed business account without receiving Telegram Stars for it. */
+    public suspend fun deleteBusinessAccountGift(params: DeleteBusinessAccountGiftRequest): Response<Boolean>
+
+    // --- Verification ---
+
+    /** Verify a user on behalf of the organization represented by the bot. */
+    public suspend fun verifyUser(params: VerifyUserRequest): Response<Boolean>
+
+    /** Verify a chat on behalf of the organization represented by the bot. */
+    public suspend fun verifyChat(params: VerifyChatRequest): Response<Boolean>
+
+    // --- Bot settings and chat themes ---
+
+    /** Change the settings of the bot. Settings that are not specified remain unchanged. */
+    public suspend fun setMySettings(params: SetMySettingsRequest): Response<Boolean>
+
+    /** Get the backdrops which can be used in a [ChatShareThemeEmoji] theme. */
+    public suspend fun getChatShareThemeBackdrops(): Response<ChatShareThemeBackdrops>
+
     // --- Lifecycle ---
 
     /** Close the underlying HTTP client and release resources. */
@@ -401,7 +442,7 @@ internal class BotImp(
             params.timeout?.let { timeout { requestTimeoutMillis = (it + LONG_POLL_GRACE_SECONDS) * 1000 } }
         }.body()
 
-    override suspend fun getMe(): Response<User> =
+    override suspend fun getMe(): Response<BotFullInfo> =
         client.post("getMe").body()
 
     // --- Messages ---
@@ -719,6 +760,47 @@ internal class BotImp(
 
     override suspend fun answerShippingQuery(params: AnswerShippingQueryRequest): Response<Boolean> =
         client.post("answerShippingQuery") { setBody(params) }.body()
+
+    // --- Widgets ---
+
+    override suspend fun sendWidget(params: SendWidgetRequest): Response<Message> =
+        client.post("sendWidget") { setBody(params) }.body()
+
+    override suspend fun sendSharedWidget(params: SendSharedWidgetRequest): Response<Message> =
+        client.post("sendSharedWidget") { setBody(params) }.body()
+
+    override suspend fun answerWidgetQuery(params: AnswerWidgetQueryRequest): Response<Boolean> =
+        client.post("answerWidgetQuery") { setBody(params) }.body()
+
+    override suspend fun editMessageWidgetData(params: EditMessageWidgetDataRequest): Response<Boolean> =
+        client.post("editMessageWidgetData") { setBody(params) }.body()
+
+    override suspend fun editSharedWidgetData(params: EditSharedWidgetDataRequest): Response<Boolean> =
+        client.post("editSharedWidgetData") { setBody(params) }.body()
+
+    // --- Gifts ---
+
+    override suspend fun getUniqueGift(params: GetUniqueGiftRequest): Response<UniqueGift> =
+        client.post("getUniqueGift") { setBody(params) }.body()
+
+    override suspend fun deleteBusinessAccountGift(params: DeleteBusinessAccountGiftRequest): Response<Boolean> =
+        client.post("deleteBusinessAccountGift") { setBody(params) }.body()
+
+    // --- Verification ---
+
+    override suspend fun verifyUser(params: VerifyUserRequest): Response<Boolean> =
+        client.post("verifyUser") { setBody(params) }.body()
+
+    override suspend fun verifyChat(params: VerifyChatRequest): Response<Boolean> =
+        client.post("verifyChat") { setBody(params) }.body()
+
+    // --- Bot settings and chat themes ---
+
+    override suspend fun setMySettings(params: SetMySettingsRequest): Response<Boolean> =
+        client.post("setMySettings") { setBody(params) }.body()
+
+    override suspend fun getChatShareThemeBackdrops(): Response<ChatShareThemeBackdrops> =
+        client.post("getChatShareThemeBackdrops").body()
 
     // --- Lifecycle ---
 

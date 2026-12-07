@@ -3,6 +3,7 @@ public abstract interface class com/github/ayastrebov/telegram/Bot {
 	public abstract fun answerInlineQuery (Lcom/github/ayastrebov/telegram/request/AnswerInlineQueryRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun answerPreCheckoutQuery (Lcom/github/ayastrebov/telegram/request/AnswerPreCheckoutQueryRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun answerShippingQuery (Lcom/github/ayastrebov/telegram/request/AnswerShippingQueryRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun answerWidgetQuery (Lcom/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun approveChatJoinRequest (Lcom/github/ayastrebov/telegram/request/ApproveChatJoinRequestParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun banChatMember (Lcom/github/ayastrebov/telegram/request/BanChatMemberRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun banChatSenderChat (Lcom/github/ayastrebov/telegram/request/BanChatSenderChatRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -14,6 +15,7 @@ public abstract interface class com/github/ayastrebov/telegram/Bot {
 	public abstract fun createChatInviteLink (Lcom/github/ayastrebov/telegram/request/CreateChatInviteLinkRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun createForumTopic (Lcom/github/ayastrebov/telegram/request/CreateForumTopicRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun declineChatJoinRequest (Lcom/github/ayastrebov/telegram/request/DeclineChatJoinRequestParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deleteBusinessAccountGift (Lcom/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun deleteChatPhoto (Lcom/github/ayastrebov/telegram/request/DeleteChatPhotoRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun deleteForumTopic (Lcom/github/ayastrebov/telegram/request/DeleteForumTopicRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun deleteMessage (Lcom/github/ayastrebov/telegram/request/DeleteMessageRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -29,6 +31,8 @@ public abstract interface class com/github/ayastrebov/telegram/Bot {
 	public abstract fun editMessageMedia (Lcom/github/ayastrebov/telegram/request/EditMessageMediaRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun editMessageReplyMarkup (Lcom/github/ayastrebov/telegram/request/EditMessageReplyMarkupRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun editMessageText (Lcom/github/ayastrebov/telegram/request/EditMessageTextRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun editMessageWidgetData (Lcom/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun editSharedWidgetData (Lcom/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun exportChatInviteLink (Lcom/github/ayastrebov/telegram/request/ExportChatInviteLinkRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun forwardMessage (Lcom/github/ayastrebov/telegram/request/ForwardMessageRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun forwardMessages (Lcom/github/ayastrebov/telegram/request/ForwardMessagesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -39,6 +43,7 @@ public abstract interface class com/github/ayastrebov/telegram/Bot {
 	public abstract fun getChatMemberCount (Lcom/github/ayastrebov/telegram/request/GetChatMemberCountRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getChatMenuButton (Lcom/github/ayastrebov/telegram/request/GetChatMenuButtonRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getChatMenuButton$default (Lcom/github/ayastrebov/telegram/Bot;Lcom/github/ayastrebov/telegram/request/GetChatMenuButtonRequest;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getChatShareThemeBackdrops (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getFile (Lcom/github/ayastrebov/telegram/request/GetFileRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getManagedBotToken (Lcom/github/ayastrebov/telegram/request/GetManagedBotTokenRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getMe (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -52,6 +57,7 @@ public abstract interface class com/github/ayastrebov/telegram/Bot {
 	public static synthetic fun getMyName$default (Lcom/github/ayastrebov/telegram/Bot;Lcom/github/ayastrebov/telegram/request/GetMyNameRequest;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun getMyShortDescription (Lcom/github/ayastrebov/telegram/request/GetMyShortDescriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getMyShortDescription$default (Lcom/github/ayastrebov/telegram/Bot;Lcom/github/ayastrebov/telegram/request/GetMyShortDescriptionRequest;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getUniqueGift (Lcom/github/ayastrebov/telegram/request/GetUniqueGiftRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getUpdates (Lcom/github/ayastrebov/telegram/request/GetUpdatesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getUpdates$default (Lcom/github/ayastrebov/telegram/Bot;Lcom/github/ayastrebov/telegram/request/GetUpdatesRequest;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun getUserChatBoosts (Lcom/github/ayastrebov/telegram/request/GetUserChatBoostsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -79,11 +85,13 @@ public abstract interface class com/github/ayastrebov/telegram/Bot {
 	public abstract fun sendMessageDraft (Lcom/github/ayastrebov/telegram/request/SendMessageDraftRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendPhoto (Lcom/github/ayastrebov/telegram/request/SendPhotoRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendPoll (Lcom/github/ayastrebov/telegram/request/SendPollRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun sendSharedWidget (Lcom/github/ayastrebov/telegram/request/SendSharedWidgetRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendSticker (Lcom/github/ayastrebov/telegram/request/SendStickerRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendVenue (Lcom/github/ayastrebov/telegram/request/SendVenueRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendVideo (Lcom/github/ayastrebov/telegram/request/SendVideoRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendVideoNote (Lcom/github/ayastrebov/telegram/request/SendVideoNoteRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendVoice (Lcom/github/ayastrebov/telegram/request/SendVoiceRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun sendWidget (Lcom/github/ayastrebov/telegram/request/SendWidgetRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setChatAdministratorCustomTitle (Lcom/github/ayastrebov/telegram/request/SetChatAdministratorCustomTitleRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setChatDescription (Lcom/github/ayastrebov/telegram/request/SetChatDescriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setChatMemberTag (Lcom/github/ayastrebov/telegram/request/SetChatMemberTagRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -96,6 +104,7 @@ public abstract interface class com/github/ayastrebov/telegram/Bot {
 	public abstract fun setMyDescription (Lcom/github/ayastrebov/telegram/request/SetMyDescriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setMyName (Lcom/github/ayastrebov/telegram/request/SetMyNameRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setMyProfilePhoto (Lcom/github/ayastrebov/telegram/request/SetMyProfilePhotoRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setMySettings (Lcom/github/ayastrebov/telegram/request/SetMySettingsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setMyShortDescription (Lcom/github/ayastrebov/telegram/request/SetMyShortDescriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setWebhook (Lcom/github/ayastrebov/telegram/request/SetWebhookRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun stopMessageLiveLocation (Lcom/github/ayastrebov/telegram/request/StopMessageLiveLocationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -105,6 +114,8 @@ public abstract interface class com/github/ayastrebov/telegram/Bot {
 	public abstract fun unpinAllChatMessages (Lcom/github/ayastrebov/telegram/request/UnpinAllChatMessagesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun unpinAllForumTopicMessages (Lcom/github/ayastrebov/telegram/request/UnpinAllForumTopicMessagesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun unpinChatMessage (Lcom/github/ayastrebov/telegram/request/UnpinChatMessageRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun verifyChat (Lcom/github/ayastrebov/telegram/request/VerifyChatRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun verifyUser (Lcom/github/ayastrebov/telegram/request/VerifyUserRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class com/github/ayastrebov/telegram/Bot$DefaultImpls {
@@ -7587,6 +7598,36 @@ public final class com/github/ayastrebov/telegram/request/AnswerShippingQueryReq
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class com/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Ljava/lang/String;
+	public final fun getWidgetQueryId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/AnswerWidgetQueryRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class com/github/ayastrebov/telegram/request/ApproveChatJoinRequestParams {
 	public static final field Companion Lcom/github/ayastrebov/telegram/request/ApproveChatJoinRequestParams$Companion;
 	public fun <init> (Ljava/lang/String;J)V
@@ -7908,6 +7949,35 @@ public final synthetic class com/github/ayastrebov/telegram/request/DeclineChatJ
 }
 
 public final class com/github/ayastrebov/telegram/request/DeclineChatJoinRequestParams$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBusinessConnectionId ()Ljava/lang/String;
+	public final fun getOwnedGiftId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/DeleteBusinessAccountGiftRequest$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -8368,6 +8438,75 @@ public final synthetic class com/github/ayastrebov/telegram/request/EditMessageT
 }
 
 public final class com/github/ayastrebov/telegram/request/EditMessageTextRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChatData ()Ljava/lang/String;
+	public final fun getChatId ()Ljava/lang/String;
+	public final fun getInlineMessageId ()Ljava/lang/String;
+	public final fun getMessageId ()Ljava/lang/Long;
+	public final fun getPublicData ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/EditMessageWidgetDataRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Lcom/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCacheTime ()Ljava/lang/Integer;
+	public final fun getPublicData ()Ljava/lang/String;
+	public final fun getWidgetId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/EditSharedWidgetDataRequest$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -8849,6 +8988,33 @@ public final synthetic class com/github/ayastrebov/telegram/request/GetMyShortDe
 }
 
 public final class com/github/ayastrebov/telegram/request/GetMyShortDescriptionRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/GetUniqueGiftRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/GetUniqueGiftRequest$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/github/ayastrebov/telegram/request/GetUniqueGiftRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/GetUniqueGiftRequest;Ljava/lang/String;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/GetUniqueGiftRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/GetUniqueGiftRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/GetUniqueGiftRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/GetUniqueGiftRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/GetUniqueGiftRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/GetUniqueGiftRequest$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -9989,6 +10155,60 @@ public final class com/github/ayastrebov/telegram/request/SendPollRequest$Compan
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class com/github/ayastrebov/telegram/request/SendSharedWidgetRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/SendSharedWidgetRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ReplyParameters;Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ReplyParameters;Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/Boolean;
+	public final fun component11 ()Ljava/lang/Boolean;
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Lcom/github/ayastrebov/telegram/model/ReplyParameters;
+	public final fun component14 ()Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Lcom/github/ayastrebov/telegram/model/ParseMode;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/lang/Boolean;
+	public final fun component9 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ReplyParameters;Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;)Lcom/github/ayastrebov/telegram/request/SendSharedWidgetRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/SendSharedWidgetRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ReplyParameters;Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/SendSharedWidgetRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowPaidBroadcast ()Ljava/lang/Boolean;
+	public final fun getCaption ()Ljava/lang/String;
+	public final fun getCaptionEntities ()Ljava/util/List;
+	public final fun getChatData ()Ljava/lang/String;
+	public final fun getChatId ()Ljava/lang/String;
+	public final fun getDisableNotification ()Ljava/lang/Boolean;
+	public final fun getMessageEffectId ()Ljava/lang/String;
+	public final fun getMessageThreadId ()Ljava/lang/Integer;
+	public final fun getParseMode ()Lcom/github/ayastrebov/telegram/model/ParseMode;
+	public final fun getProtectContent ()Ljava/lang/Boolean;
+	public final fun getReplyMarkup ()Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;
+	public final fun getReplyParameters ()Lcom/github/ayastrebov/telegram/model/ReplyParameters;
+	public final fun getShowCaptionAboveMedia ()Ljava/lang/Boolean;
+	public final fun getWidgetId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/SendSharedWidgetRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/SendSharedWidgetRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/SendSharedWidgetRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/SendSharedWidgetRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/SendSharedWidgetRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class com/github/ayastrebov/telegram/request/SendStickerRequest {
 	public static final field Companion Lcom/github/ayastrebov/telegram/request/SendStickerRequest$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/Boolean;Lcom/github/ayastrebov/telegram/model/ReplyParameters;Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/EphemeralMessageParameters;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;)V
@@ -10306,6 +10526,70 @@ public final synthetic class com/github/ayastrebov/telegram/request/SendVoiceReq
 }
 
 public final class com/github/ayastrebov/telegram/request/SendVoiceRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/SendWidgetRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/SendWidgetRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ReplyParameters;Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ReplyParameters;Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ljava/lang/Boolean;
+	public final fun component12 ()Ljava/lang/Boolean;
+	public final fun component13 ()Ljava/lang/Boolean;
+	public final fun component14 ()Ljava/lang/Boolean;
+	public final fun component15 ()Ljava/lang/Boolean;
+	public final fun component16 ()Ljava/lang/Boolean;
+	public final fun component17 ()Ljava/lang/String;
+	public final fun component18 ()Lcom/github/ayastrebov/telegram/model/ReplyParameters;
+	public final fun component19 ()Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Lcom/github/ayastrebov/telegram/model/ParseMode;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ReplyParameters;Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;)Lcom/github/ayastrebov/telegram/request/SendWidgetRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/SendWidgetRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ReplyParameters;Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/SendWidgetRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowPaidBroadcast ()Ljava/lang/Boolean;
+	public final fun getAllowQueries ()Ljava/lang/Boolean;
+	public final fun getCaption ()Ljava/lang/String;
+	public final fun getCaptionEntities ()Ljava/util/List;
+	public final fun getChatData ()Ljava/lang/String;
+	public final fun getChatId ()Ljava/lang/String;
+	public final fun getDisableNotification ()Ljava/lang/Boolean;
+	public final fun getHeight ()Ljava/lang/Integer;
+	public final fun getHtml ()Ljava/lang/String;
+	public final fun getMessageEffectId ()Ljava/lang/String;
+	public final fun getMessageThreadId ()Ljava/lang/Integer;
+	public final fun getParseMode ()Lcom/github/ayastrebov/telegram/model/ParseMode;
+	public final fun getProtectContent ()Ljava/lang/Boolean;
+	public final fun getPublicData ()Ljava/lang/String;
+	public final fun getReplyMarkup ()Lcom/github/ayastrebov/telegram/model/KeyboardMarkup;
+	public final fun getReplyParameters ()Lcom/github/ayastrebov/telegram/model/ReplyParameters;
+	public final fun getShowCaptionAboveMedia ()Ljava/lang/Boolean;
+	public final fun getWidth ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public final fun isShared ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/SendWidgetRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/SendWidgetRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/SendWidgetRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/SendWidgetRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/SendWidgetRequest$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -10679,6 +10963,63 @@ public final class com/github/ayastrebov/telegram/request/SetMyProfilePhotoReque
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class com/github/ayastrebov/telegram/request/SetMySettingsRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/SetMySettingsRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lcom/github/ayastrebov/telegram/model/CallbackQueryMode;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lcom/github/ayastrebov/telegram/model/CallbackQueryMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Boolean;
+	public final fun component10 ()Ljava/lang/Boolean;
+	public final fun component11 ()Ljava/lang/Boolean;
+	public final fun component12 ()Ljava/lang/Boolean;
+	public final fun component13 ()Ljava/lang/Boolean;
+	public final fun component14 ()Ljava/lang/Boolean;
+	public final fun component15 ()Lcom/github/ayastrebov/telegram/model/CallbackQueryMode;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun component6 ()Ljava/lang/Boolean;
+	public final fun component7 ()Ljava/lang/Boolean;
+	public final fun component8 ()Ljava/lang/Boolean;
+	public final fun component9 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lcom/github/ayastrebov/telegram/model/CallbackQueryMode;)Lcom/github/ayastrebov/telegram/request/SetMySettingsRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/SetMySettingsRequest;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lcom/github/ayastrebov/telegram/model/CallbackQueryMode;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/SetMySettingsRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowsUsersToCreateTopics ()Ljava/lang/Boolean;
+	public final fun getCallbackQueryMode ()Lcom/github/ayastrebov/telegram/model/CallbackQueryMode;
+	public final fun getCanCommunicateWithBots ()Ljava/lang/Boolean;
+	public final fun getCanConnectToBusiness ()Ljava/lang/Boolean;
+	public final fun getCanJoinGroups ()Ljava/lang/Boolean;
+	public final fun getCanManageBots ()Ljava/lang/Boolean;
+	public final fun getCanReadAllGroupMessages ()Ljava/lang/Boolean;
+	public final fun getHasTopicSidebar ()Ljava/lang/Boolean;
+	public final fun getHasTopicsEnabled ()Ljava/lang/Boolean;
+	public final fun getInlineFeedbackShareDenominator ()Ljava/lang/Integer;
+	public final fun getInlineQueryPlaceholder ()Ljava/lang/String;
+	public final fun getNeedsInlineQueryLocation ()Ljava/lang/Boolean;
+	public final fun getSupportsGuestQueries ()Ljava/lang/Boolean;
+	public final fun getSupportsInlineQueries ()Ljava/lang/Boolean;
+	public final fun getSupportsJoinRequestQueries ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/SetMySettingsRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/SetMySettingsRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/SetMySettingsRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/SetMySettingsRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/SetMySettingsRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class com/github/ayastrebov/telegram/request/SetMyShortDescriptionRequest {
 	public static final field Companion Lcom/github/ayastrebov/telegram/request/SetMyShortDescriptionRequest$Companion;
 	public fun <init> ()V
@@ -10965,6 +11306,74 @@ public final synthetic class com/github/ayastrebov/telegram/request/UnpinChatMes
 }
 
 public final class com/github/ayastrebov/telegram/request/UnpinChatMessageRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/VerifyChatRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/VerifyChatRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcom/github/ayastrebov/telegram/model/ParseMode;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;)Lcom/github/ayastrebov/telegram/request/VerifyChatRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/VerifyChatRequest;Ljava/lang/String;Ljava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/VerifyChatRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChatId ()Ljava/lang/String;
+	public final fun getCustomDescription ()Ljava/lang/String;
+	public final fun getCustomDescriptionEntities ()Ljava/util/List;
+	public final fun getCustomDescriptionParseMode ()Lcom/github/ayastrebov/telegram/model/ParseMode;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/VerifyChatRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/VerifyChatRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/VerifyChatRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/VerifyChatRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/VerifyChatRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/VerifyUserRequest {
+	public static final field Companion Lcom/github/ayastrebov/telegram/request/VerifyUserRequest$Companion;
+	public fun <init> (JLjava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;)V
+	public synthetic fun <init> (JLjava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcom/github/ayastrebov/telegram/model/ParseMode;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (JLjava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;)Lcom/github/ayastrebov/telegram/request/VerifyUserRequest;
+	public static synthetic fun copy$default (Lcom/github/ayastrebov/telegram/request/VerifyUserRequest;JLjava/lang/String;Lcom/github/ayastrebov/telegram/model/ParseMode;Ljava/util/List;ILjava/lang/Object;)Lcom/github/ayastrebov/telegram/request/VerifyUserRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCustomDescription ()Ljava/lang/String;
+	public final fun getCustomDescriptionEntities ()Ljava/util/List;
+	public final fun getCustomDescriptionParseMode ()Lcom/github/ayastrebov/telegram/model/ParseMode;
+	public final fun getUserId ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/github/ayastrebov/telegram/request/VerifyUserRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/github/ayastrebov/telegram/request/VerifyUserRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/github/ayastrebov/telegram/request/VerifyUserRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/github/ayastrebov/telegram/request/VerifyUserRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/github/ayastrebov/telegram/request/VerifyUserRequest$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 

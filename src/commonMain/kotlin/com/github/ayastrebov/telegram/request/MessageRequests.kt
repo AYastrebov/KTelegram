@@ -17,7 +17,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 public data class SendMessageRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -79,7 +79,7 @@ public data class SendMessageRequest(
 @Serializable
 public data class SendPhotoRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -147,7 +147,7 @@ public data class SendPhotoRequest(
 @Serializable
 public data class SendAudioRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -214,7 +214,7 @@ public data class SendAudioRequest(
 @Serializable
 public data class SendDocumentRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -281,7 +281,7 @@ public data class SendDocumentRequest(
 @Serializable
 public data class SendVideoRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -367,7 +367,7 @@ public data class SendVideoRequest(
 @Serializable
 public data class SendAnimationRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -442,7 +442,7 @@ public data class SendAnimationRequest(
 @Serializable
 public data class SendVoiceRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -504,7 +504,7 @@ public data class SendVoiceRequest(
 @Serializable
 public data class SendVideoNoteRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -564,7 +564,7 @@ public data class SendVideoNoteRequest(
 @Serializable
 public data class SendLocationRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -629,7 +629,7 @@ public data class SendLocationRequest(
 @Serializable
 public data class SendContactRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -740,7 +740,7 @@ public data class SendDiceRequest(
 @Serializable
 public data class SendStickerRequest(
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     @SerialName("message_thread_id")
     val messageThreadId: Int? = null,
@@ -1071,7 +1071,7 @@ public data class SendMessageDraftRequest(
 public data class SendVenueRequest(
     /** Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username. */
     @SerialName("chat_id")
-    val chatId: String,
+    val chatId: String? = null,
 
     /** Latitude of the venue. */
     val latitude: Double,
