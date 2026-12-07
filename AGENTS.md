@@ -5,7 +5,7 @@ Humans: see `README.MD`. Keep this file short; link to longer docs instead of co
 
 ## Project overview
 
-KTelegram is a Kotlin Multiplatform library wrapping the Telegram Bot API (tracks Bot API 10.3).
+KTelegram is a Kotlin Multiplatform library wrapping the Telegram Bot API (tracks Bot API 10.5).
 Targets: Android, JVM, iOS, macOS, Linux, Windows, JS, WasmJS. HTTP via Ktor, JSON via
 kotlinx-serialization, async via coroutines. Public API is binary-compatibility tracked.
 

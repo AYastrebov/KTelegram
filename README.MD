@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4.21"/>
+  <img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5.0"/>
   <img src="https://img.shields.io/badge/JDK-21-orange" alt="JDK 21"/>
   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT"/>
   <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20JVM%20%7C%20iOS%20%7C%20macOS%20%7C%20Linux%20%7C%20Windows%20%7C%20JS%20%7C%20Wasm-lightgrey" alt="Platforms"/>
@@ -31,11 +31,13 @@ repositories {
 dependencies {
     implementation("com.github.ayastrebov.telegram:telegram-api-client:0.6.0")
     // KTelegram does not bundle an HTTP engine; add the Ktor engine for your platform, e.g.:
-    implementation("io.ktor:ktor-client-cio:3.6.0")      // JVM / Android / Native
-    // implementation("io.ktor:ktor-client-js:3.6.0")    // JS / WasmJS
-    // implementation("io.ktor:ktor-client-darwin:3.6.0") // iOS / macOS
+    implementation("io.ktor:ktor-client-cio:3.6.2")      // JVM / Android / Native
+    // implementation("io.ktor:ktor-client-js:3.6.2")    // JS / WasmJS
+    // implementation("io.ktor:ktor-client-darwin:3.6.2") // iOS / macOS
 }
 ```
+
+Releases after 0.6.0 publish every non-JVM target as a single [Kotlin archive](https://kotlinlang.org/docs/multiplatform/multiplatform-publish-lib-setup.html#publication-format) (`.kar.xz`), so multiplatform, Native, JS and Wasm projects need Kotlin 2.5.0 or newer.
 
 KTelegram does not ship an HTTP engine. Without one on the classpath, `TelegramBot(...)` fails at construction with `Failed to find HTTP client engine implementation`. You can also pass one in: `TelegramBot(token, engine = CIO.create())`.
 
@@ -221,7 +223,7 @@ assertEquals("Test", me.firstName)
 
 ## API coverage
 
-Models and methods follow [Bot API 10.3](https://core.telegram.org/bots/api) from August 2026.
+Models and methods follow [Bot API 10.5](https://core.telegram.org/bots/api) from November 2026.
 
 | Category | Methods |
 |----------|---------|
@@ -233,14 +235,17 @@ Models and methods follow [Bot API 10.3](https://core.telegram.org/bots/api) fro
 | Callbacks | `answerCallbackQuery` |
 | Inline | `answerInlineQuery` |
 | Payments | `answerPreCheckoutQuery`, `answerShippingQuery` |
+| Widgets | `sendWidget`, `sendSharedWidget`, `answerWidgetQuery`, `editMessageWidgetData`, `editSharedWidgetData` |
+| Gifts | `getUniqueGift`, `deleteBusinessAccountGift` |
+| Verification | `verifyUser`, `verifyChat` |
 | Files | `getFile` |
 | Webhooks | `setWebhook`, `getWebhookInfo`, `deleteWebhook` |
-| Commands & bot info | `setMyCommands`, `getMyCommands`, `deleteMyCommands`, `setMyName`, `getMyName`, `setMyDescription`, `getMyDescription`, `setMyShortDescription`, `getMyShortDescription`, `setMyDefaultAdministratorRights`, `getMyDefaultAdministratorRights`, `setChatMenuButton`, `getChatMenuButton` |
+| Commands & bot info | `setMySettings`, `setMyCommands`, `getMyCommands`, `deleteMyCommands`, `setMyName`, `getMyName`, `setMyDescription`, `getMyDescription`, `setMyShortDescription`, `getMyShortDescription`, `setMyDefaultAdministratorRights`, `getMyDefaultAdministratorRights`, `setChatMenuButton`, `getChatMenuButton` |
 | Managed bots | `getManagedBotToken`, `replaceManagedBotToken`, `savePreparedKeyboardButton` |
-| Profile | `setMyProfilePhoto`, `removeMyProfilePhoto` |
+| Profile | `setMyProfilePhoto`, `removeMyProfilePhoto`, `getChatShareThemeBackdrops` |
 | Bot session | `logOut`, `closeBot` |
 
-Still missing: stickers, invoices and Stars (`sendInvoice`, `createInvoiceLink`, `refundStarPayment` and friends), gifts, business account management, stories, ephemeral messages, rich messages, checklists, paid media, games, passport, and multipart file uploads. Pull requests for any of these are welcome.
+Still missing: stickers, invoices and Stars (`sendInvoice`, `createInvoiceLink`, `refundStarPayment` and friends), most gift methods, business account management, stories, editing ephemeral messages, rich messages, checklists, paid media, games, passport, and multipart file uploads. Pull requests for any of these are welcome.
 
 ## Documentation
 
@@ -263,6 +268,8 @@ git tag v1.0.0 && git push origin v1.0.0
 ```
 
 The workflow runs the tests, publishes to GitHub Packages, creates a GitHub Release and deploys the docs.
+
+Non-JVM targets are published in the `.kar` format (`kotlin.publicationFormat` in `gradle.properties`). To publish one module per target instead, pass `-Pkotlin.publicationFormat=LEGACY_MULTIPLE_PUBLICATIONS`.
 
 To try a publish locally, run `./gradlew publishToMavenLocal`. To publish under a specific version, run `./gradlew publish -PKtelegramDeployVersion=1.0.0`.
 

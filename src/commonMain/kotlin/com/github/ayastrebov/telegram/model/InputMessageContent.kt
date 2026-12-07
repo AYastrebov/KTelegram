@@ -38,6 +38,77 @@ public sealed class InputMessageContent {
         @SerialName("link_preview_options")
         public val linkPreviewOptions: LinkPreviewOptions? = null,
     ) : InputMessageContent()
+
+    /** Represents the content of a message with an HTML widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment. */
+    @Serializable
+    public class InputWidgetMessageContent(
+        /** HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level. */
+        public val html: String,
+
+        /** Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble. */
+        public val width: Int? = null,
+
+        /** Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600. */
+        public val height: Int? = null,
+
+        /** Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data. */
+        @SerialName("public_data")
+        public val publicData: String? = null,
+
+        /** Data of the widget, which is specific to the message, 0-1024 bytes. */
+        @SerialName("chat_data")
+        public val chatData: String? = null,
+
+        /** Widget caption, 0-1024 characters after entities parsing. */
+        public val caption: String? = null,
+
+        /** Mode for parsing entities in the widget caption. See formatting options for more details. */
+        @SerialName("parse_mode")
+        public val parseMode: ParseMode? = null,
+
+        /** List of special entities that appear in the caption, which can be specified instead of parse_mode. */
+        @SerialName("caption_entities")
+        public val captionEntities: List<MessageEntity>? = null,
+
+        /** Pass True if the caption must be shown above the widget. */
+        @SerialName("show_caption_above_media")
+        public val showCaptionAboveMedia: Boolean? = null,
+
+        /** Pass True to allow the widget to send queries to the bot. */
+        @SerialName("allow_queries")
+        public val allowQueries: Boolean? = null,
+
+        /** Pass True to create a shared widget. Each message sent from the result creates a separate shared widget, whose identifier is received by the bot only in the field widget_id of queries from the widget. To send an existing shared widget in response to an inline query, use InputSharedWidgetMessageContent instead. */
+        @SerialName("is_shared")
+        public val isShared: Boolean? = null,
+    ) : InputMessageContent()
+
+    /** Represents the content of a message with a shared widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment. */
+    @Serializable
+    public class InputSharedWidgetMessageContent(
+        /** Unique identifier of the shared widget created by the bot. */
+        @SerialName("widget_id")
+        public val widgetId: String,
+
+        /** Data of the widget, which is specific to the message, 0-1024 bytes. */
+        @SerialName("chat_data")
+        public val chatData: String? = null,
+
+        /** Widget caption, 0-1024 characters after entities parsing. */
+        public val caption: String? = null,
+
+        /** Mode for parsing entities in the widget caption. See formatting options for more details. */
+        @SerialName("parse_mode")
+        public val parseMode: ParseMode? = null,
+
+        /** List of special entities that appear in the caption, which can be specified instead of parse_mode. */
+        @SerialName("caption_entities")
+        public val captionEntities: List<MessageEntity>? = null,
+
+        /** Pass True if the caption must be shown above the widget. */
+        @SerialName("show_caption_above_media")
+        public val showCaptionAboveMedia: Boolean? = null,
+    ) : InputMessageContent()
 }
 
 /** Serializes [InputMessageContent] without a class discriminator. */
@@ -50,6 +121,10 @@ public object InputMessageContentSerializer : KSerializer<InputMessageContent> {
         when (value) {
             is InputMessageContent.InputTextMessageContent ->
                 encoder.encodeSerializableValue(InputMessageContent.InputTextMessageContent.serializer(), value)
+            is InputMessageContent.InputWidgetMessageContent ->
+                encoder.encodeSerializableValue(InputMessageContent.InputWidgetMessageContent.serializer(), value)
+            is InputMessageContent.InputSharedWidgetMessageContent ->
+                encoder.encodeSerializableValue(InputMessageContent.InputSharedWidgetMessageContent.serializer(), value)
         }
     }
 
@@ -59,6 +134,8 @@ public object InputMessageContentSerializer : KSerializer<InputMessageContent> {
         val element = jsonDecoder.decodeJsonElement().jsonObject
         val serializer = when {
             "message_text" in element -> InputMessageContent.InputTextMessageContent.serializer()
+            "html" in element -> InputMessageContent.InputWidgetMessageContent.serializer()
+            "widget_id" in element -> InputMessageContent.InputSharedWidgetMessageContent.serializer()
             else -> throw SerializationException("Unknown InputMessageContent variant: $element")
         }
         return jsonDecoder.json.decodeFromJsonElement(serializer, element)

@@ -55,3 +55,19 @@ public enum class ChatAction {
     @SerialName("choose_sticker")
     ChooseSticker,
 }
+
+/** Mode in which the bot receives callback queries from buttons in messages sent by the bot. */
+@Serializable
+public enum class CallbackQueryMode {
+    /** The field `message` is always used; it contains an inaccessible message if the bot can't access it. */
+    @SerialName("default")
+    Default,
+
+    /** The field `inline_message_id` is used instead of `message` if the message is inaccessible to the bot. */
+    @SerialName("auto")
+    Auto,
+
+    /** The field `inline_message_id` is always used instead of `message`. */
+    @SerialName("inline")
+    Inline,
+}
