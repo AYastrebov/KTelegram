@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4.21"/>
+  <img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5.0"/>
   <img src="https://img.shields.io/badge/JDK-21-orange" alt="JDK 21"/>
   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT"/>
   <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20JVM%20%7C%20iOS%20%7C%20macOS%20%7C%20Linux%20%7C%20Windows%20%7C%20JS%20%7C%20Wasm-lightgrey" alt="Platforms"/>
@@ -31,11 +31,13 @@ repositories {
 dependencies {
     implementation("com.github.ayastrebov.telegram:telegram-api-client:0.6.0")
     // KTelegram does not bundle an HTTP engine; add the Ktor engine for your platform, e.g.:
-    implementation("io.ktor:ktor-client-cio:3.6.0")      // JVM / Android / Native
-    // implementation("io.ktor:ktor-client-js:3.6.0")    // JS / WasmJS
-    // implementation("io.ktor:ktor-client-darwin:3.6.0") // iOS / macOS
+    implementation("io.ktor:ktor-client-cio:3.6.2")      // JVM / Android / Native
+    // implementation("io.ktor:ktor-client-js:3.6.2")    // JS / WasmJS
+    // implementation("io.ktor:ktor-client-darwin:3.6.2") // iOS / macOS
 }
 ```
+
+Releases after 0.6.0 publish every non-JVM target as a single [Kotlin archive](https://kotlinlang.org/docs/multiplatform/multiplatform-publish-lib-setup.html#publication-format) (`.kar.xz`), so multiplatform, Native, JS and Wasm projects need Kotlin 2.5.0 or newer.
 
 KTelegram does not ship an HTTP engine. Without one on the classpath, `TelegramBot(...)` fails at construction with `Failed to find HTTP client engine implementation`. You can also pass one in: `TelegramBot(token, engine = CIO.create())`.
 
@@ -263,6 +265,8 @@ git tag v1.0.0 && git push origin v1.0.0
 ```
 
 The workflow runs the tests, publishes to GitHub Packages, creates a GitHub Release and deploys the docs.
+
+Non-JVM targets are published in the `.kar` format (`kotlin.publicationFormat` in `gradle.properties`). To publish one module per target instead, pass `-Pkotlin.publicationFormat=LEGACY_MULTIPLE_PUBLICATIONS`.
 
 To try a publish locally, run `./gradlew publishToMavenLocal`. To publish under a specific version, run `./gradlew publish -PKtelegramDeployVersion=1.0.0`.
 
