@@ -48,6 +48,14 @@ public data class Chat(
 
     @SerialName("parent_chat")
     val parentChat: Chat? = null,
+
+    /** TON wallet card shown on the profile page of the user. Returned only in getChat. */
+    @SerialName("ton_wallet_card")
+    val tonWalletCard: TonWalletCard? = null,
+
+    /** Theme of the screen for sharing a link to the user or the chat. Returned only in getChat. */
+    @SerialName("share_theme")
+    val shareTheme: ChatShareTheme? = null,
 )
 
 /** True if this chat is a group or supergroup. */

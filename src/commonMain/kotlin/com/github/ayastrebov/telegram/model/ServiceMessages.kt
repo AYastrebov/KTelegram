@@ -101,7 +101,14 @@ public data class WriteAccessAllowed(
     /** True, if the access was granted when the bot was added to the attachment or side menu. */
     @SerialName("from_attachment_menu")
     val fromAttachmentMenu: Boolean? = null,
+
+    /** The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. */
+    val inviter: User? = null,
 )
+
+/** Describes a service message about the sender of the message using a link of the other user, which allows sending messages to the user without paying Telegram Stars. Currently holds no information. */
+@Serializable
+public class PaidMessagesWaived
 
 /** This object represents the content of a service message, sent whenever a user in the chat triggers a proximity alert set by another user. */
 @Serializable

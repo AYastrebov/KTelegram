@@ -41,4 +41,12 @@ public data class ReplyParameters(
     /** Identifier of the specific checklist task to be replied to. */
     @SerialName("checklist_task_id")
     val checklistTaskId: Int? = null,
+
+    /**
+     * Quoted parts of the rich message to be replied to, one per quoted text in order of appearance.
+     *
+     * If non-empty, then [quote], [quoteParseMode] and [quoteEntities] are ignored.
+     */
+    @SerialName("quote_rich_texts")
+    val quoteRichTexts: List<RichText>? = null,
 )

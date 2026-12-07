@@ -104,4 +104,12 @@ public data class Update(
     /** A user asked the bot to stop the generation of a message. */
     @SerialName("stopped_message_generation")
     val stoppedMessageGeneration: MessageGenerationStopped? = null,
+
+    /** New incoming query from a widget in a message sent by the bot or via the bot. */
+    @SerialName("widget_query")
+    val widgetQuery: WidgetQuery? = null,
+
+    /** New incoming query from a forwarded message with a shared widget created by the bot. */
+    @SerialName("shared_widget_query")
+    val sharedWidgetQuery: SharedWidgetQuery? = null,
 )

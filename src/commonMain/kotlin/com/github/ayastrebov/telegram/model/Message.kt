@@ -336,6 +336,17 @@ public data class Message(
     /** Service message: data sent by a Web App. */
     @SerialName("web_app_data")
     val webAppData: WebAppData? = null,
+
+    /** Message is an HTML widget, information about the widget. */
+    val widget: Widget? = null,
+
+    /** Service message: the sender used a link which allows sending messages without paying Telegram Stars. */
+    @SerialName("paid_messages_waived")
+    val paidMessagesWaived: PaidMessagesWaived? = null,
+
+    /** Service message: a transfer with a TON wallet. */
+    @SerialName("ton_wallet_transfer")
+    val tonWalletTransfer: TonWalletTransfer? = null,
 )
 
 /** The first bot_command entity in this message, if any. */

@@ -18,6 +18,10 @@ public data class TextQuote(
     /** True, if the quote was chosen manually by the message sender. */
     @SerialName("is_manual")
     val isManual: Boolean? = null,
+
+    /** Rich text of the quote if it was chosen from a rich message. */
+    @SerialName("rich_texts")
+    val richTexts: List<RichText>? = null,
 )
 
 /** This object contains information about a message that is being replied to, which may come from another chat or forum topic. */
@@ -91,4 +95,7 @@ public data class ExternalReplyInfo(
 
     /** Message is a venue, information about the venue. */
     val venue: Venue? = null,
+
+    /** Message is an HTML widget, information about the widget. */
+    val widget: Widget? = null,
 )
