@@ -88,6 +88,24 @@ class BotApi105Test {
         assertEquals("""{"text":"hi","ephemeral_message_parameters":{"callback_query_id":"q"}}""", body)
     }
 
+    @Test
+    fun replyToEphemeralMessageOmitsMessageId() = runTest {
+        val body = bodyOf("sendMessage", messageResponse) {
+            it.sendMessage(
+                SendMessageRequest(
+                    chatId = "1",
+                    text = "hi",
+                    replyParameters = ReplyParameters(ephemeralMessageId = 9),
+                    ephemeralMessageParameters = EphemeralMessageParameters(receiverUserId = 5),
+                ),
+            ).getOrThrow()
+        }
+        assertEquals(
+            """{"chat_id":"1","text":"hi","reply_parameters":{"ephemeral_message_id":9},"ephemeral_message_parameters":{"receiver_user_id":5}}""",
+            body,
+        )
+    }
+
     // --- Widgets ---
 
     @Test

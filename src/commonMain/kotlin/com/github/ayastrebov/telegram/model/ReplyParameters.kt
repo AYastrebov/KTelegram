@@ -11,8 +11,9 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 public data class ReplyParameters(
+    /** Identifier of the message that will be replied to. Required if [ephemeralMessageId] isn't specified. */
     @SerialName("message_id")
-    val messageId: Long,
+    val messageId: Long? = null,
 
     @SerialName("chat_id")
     val chatId: String? = null,
@@ -34,7 +35,7 @@ public data class ReplyParameters(
     @SerialName("poll_option_id")
     val pollOptionId: String? = null,
 
-    /** Identifier of the incoming ephemeral message that will be replied to in the current chat. */
+    /** Identifier of the incoming ephemeral message that will be replied to in the current chat. Required if [messageId] isn't specified. */
     @SerialName("ephemeral_message_id")
     val ephemeralMessageId: Long? = null,
 
