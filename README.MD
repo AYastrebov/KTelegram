@@ -29,7 +29,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.ayastrebov.telegram:telegram-api-client:0.6.0")
+    implementation("com.github.ayastrebov.telegram:telegram-api-client:0.7.0")
     // KTelegram does not bundle an HTTP engine; add the Ktor engine for your platform, e.g.:
     implementation("io.ktor:ktor-client-cio:3.6.2")      // JVM / Android / Native
     // implementation("io.ktor:ktor-client-js:3.6.2")    // JS / WasmJS
@@ -37,7 +37,7 @@ dependencies {
 }
 ```
 
-Releases after 0.6.0 publish every non-JVM target as a single [Kotlin archive](https://kotlinlang.org/docs/multiplatform/multiplatform-publish-lib-setup.html#publication-format) (`.kar.xz`), so multiplatform, Native, JS and Wasm projects need Kotlin 2.5.0 or newer.
+Since 0.7.0, the library publishes every non-JVM target as a single [Kotlin archive](https://kotlinlang.org/docs/multiplatform/multiplatform-publish-lib-setup.html#publication-format) (`.kar.xz`), so multiplatform, Native, JS and Wasm projects need Kotlin 2.5.0 or newer.
 
 KTelegram does not ship an HTTP engine. Without one on the classpath, `TelegramBot(...)` fails at construction with `Failed to find HTTP client engine implementation`. You can also pass one in: `TelegramBot(token, engine = CIO.create())`.
 

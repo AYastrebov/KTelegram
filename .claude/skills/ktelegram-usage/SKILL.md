@@ -45,7 +45,7 @@ The token needs the `read:packages` scope. Generate one at GitHub Settings > Dev
 
 ```kotlin
 dependencies {
-    implementation("com.github.ayastrebov.telegram:telegram-api-client:0.6.0")
+    implementation("com.github.ayastrebov.telegram:telegram-api-client:0.7.0")
     implementation("io.ktor:ktor-client-cio:3.6.2") // any Ktor engine; KTelegram does not bundle one
 }
 ```
@@ -55,12 +55,12 @@ KTelegram does not ship an HTTP engine. Without one on the classpath `TelegramBo
 `ktor-client-darwin` on iOS/macOS, `ktor-client-js` on JS/WasmJS, or pass an engine explicitly:
 `TelegramBot(token, engine = CIO.create())`.
 
-For Kotlin Multiplatform projects, add it to `commonMain` (releases after 0.6.0 ship as a `.kar.xz` and need Kotlin 2.5.0+):
+For Kotlin Multiplatform projects, add it to `commonMain` (since 0.7.0 it ships as a `.kar.xz` and needs Kotlin 2.5.0+):
 ```kotlin
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.ayastrebov.telegram:telegram-api-client:0.6.0")
+            implementation("com.github.ayastrebov.telegram:telegram-api-client:0.7.0")
         }
     }
 }
