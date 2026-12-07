@@ -124,10 +124,13 @@ Place it in the appropriate `request/` file by category:
 - `EditRequests.kt` — editMessage*, live locations, reactions, stopPoll, deleteMessage
 - `PollRequests.kt` — sendPoll
 - `ManagedBotRequests.kt` — managed bot operations
-- `CommandRequests.kt` — commands, bot name/description, admin rights, menu button
+- `CommandRequests.kt` — commands, bot settings, bot name/description, admin rights, menu button
 - `UpdateRequests.kt` — getUpdates, webhooks
 - `InlineRequests.kt` — answerInlineQuery, answerCallbackQuery
 - `PaymentRequests.kt` — answerPreCheckoutQuery, answerShippingQuery
+- `WidgetRequests.kt` — HTML widgets
+- `GiftRequests.kt` — gifts
+- `VerificationRequests.kt` — user and chat verification
 
 The request DTO pattern:
 
@@ -149,7 +152,7 @@ public data class MethodNameRequest(
 ```
 
 Key rules for request DTOs:
-- `chatId` is always `String` (supports both numeric IDs and @usernames)
+- `chatId` is always `String` (supports both numeric IDs and @usernames); it is nullable on send methods that support ephemeral replies
 - `userId` is always `Long`
 - `messageId` is always `Long`
 - Include `replyParameters: ReplyParameters? = null` and `replyMarkup: KeyboardMarkup? = null` as the last two fields on send methods

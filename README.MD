@@ -223,7 +223,7 @@ assertEquals("Test", me.firstName)
 
 ## API coverage
 
-Models and methods follow [Bot API 10.3](https://core.telegram.org/bots/api) from August 2026.
+Models and methods follow [Bot API 10.5](https://core.telegram.org/bots/api) from November 2026.
 
 | Category | Methods |
 |----------|---------|
@@ -235,14 +235,17 @@ Models and methods follow [Bot API 10.3](https://core.telegram.org/bots/api) fro
 | Callbacks | `answerCallbackQuery` |
 | Inline | `answerInlineQuery` |
 | Payments | `answerPreCheckoutQuery`, `answerShippingQuery` |
+| Widgets | `sendWidget`, `sendSharedWidget`, `answerWidgetQuery`, `editMessageWidgetData`, `editSharedWidgetData` |
+| Gifts | `getUniqueGift`, `deleteBusinessAccountGift` |
+| Verification | `verifyUser`, `verifyChat` |
 | Files | `getFile` |
 | Webhooks | `setWebhook`, `getWebhookInfo`, `deleteWebhook` |
-| Commands & bot info | `setMyCommands`, `getMyCommands`, `deleteMyCommands`, `setMyName`, `getMyName`, `setMyDescription`, `getMyDescription`, `setMyShortDescription`, `getMyShortDescription`, `setMyDefaultAdministratorRights`, `getMyDefaultAdministratorRights`, `setChatMenuButton`, `getChatMenuButton` |
+| Commands & bot info | `setMySettings`, `setMyCommands`, `getMyCommands`, `deleteMyCommands`, `setMyName`, `getMyName`, `setMyDescription`, `getMyDescription`, `setMyShortDescription`, `getMyShortDescription`, `setMyDefaultAdministratorRights`, `getMyDefaultAdministratorRights`, `setChatMenuButton`, `getChatMenuButton` |
 | Managed bots | `getManagedBotToken`, `replaceManagedBotToken`, `savePreparedKeyboardButton` |
-| Profile | `setMyProfilePhoto`, `removeMyProfilePhoto` |
+| Profile | `setMyProfilePhoto`, `removeMyProfilePhoto`, `getChatShareThemeBackdrops` |
 | Bot session | `logOut`, `closeBot` |
 
-Still missing: stickers, invoices and Stars (`sendInvoice`, `createInvoiceLink`, `refundStarPayment` and friends), gifts, business account management, stories, ephemeral messages, rich messages, checklists, paid media, games, passport, and multipart file uploads. Pull requests for any of these are welcome.
+Still missing: stickers, invoices and Stars (`sendInvoice`, `createInvoiceLink`, `refundStarPayment` and friends), most gift methods, business account management, stories, editing ephemeral messages, rich messages, checklists, paid media, games, passport, and multipart file uploads. Pull requests for any of these are welcome.
 
 ## Documentation
 
