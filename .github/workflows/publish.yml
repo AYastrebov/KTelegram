@@ -6,12 +6,16 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: read
+
 env:
   DEPLOY_VERSION: ${{ github.ref_name }}
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -31,7 +35,10 @@ jobs:
 
   publish:
     needs: test
+    # A manual run on a branch would publish the branch name as the version
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     permissions:
       contents: write
@@ -67,7 +74,6 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
 
       - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
@@ -75,6 +81,7 @@ jobs:
   docs:
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     permissions:
       contents: read
